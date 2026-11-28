@@ -1,5 +1,5 @@
 // ==========================================
-// CẤU HÌNH FIREBASE (MTSedu Central Database)
+// CẤU HÌNH FIREBASE (BMEdu Central Database)
 // ==========================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import {
@@ -11,14 +11,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC8AT2g3vS54-Qco3uU36xYsXN04trj0Yw",
-  authDomain: "mtsedu-85ea3.firebaseapp.com",
-  databaseURL: "https://mtsedu-85ea3-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "mtsedu-85ea3",
-  storageBucket: "mtsedu-85ea3.firebasestorage.app",
-  messagingSenderId: "73617729802",
-  appId: "1:73617729802:web:e7fa3c3c3b9ded7522f2f3",
-  measurementId: "G-JHQC9DSKY5"
+  apiKey: "AIzaSyDbrBpCWSEJ8InhXTqCEYm2h6oAmEK0Wj8",
+  authDomain: "bmstudy-vn.firebaseapp.com",
+  databaseURL: "https://bmstudy-vn-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bmstudy-vn",
+  storageBucket: "bmstudy-vn.firebasestorage.app",
+  messagingSenderId: "906527123011",
+  appId: "1:906527123011:web:e7fa3c3c3b9ded7522f2f3",
+  measurementId: "G-QRNTF6P01M"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -555,9 +555,9 @@ async function submitExam() {
   // Lưu vào Firebase
   try {
     document.getElementById("save-note-box").innerHTML =
-      `<div class="save-note">⏳ Đang đồng bộ kết quả lên MTSedu...</div>`;
+      `<div class="save-note">⏳ Đang đồng bộ kết quả lên BMEdu...</div>`;
       
-    const session = getMTSeduSession();
+    const session = getBMEduSession();
     const userId = session ? session.id : null;
     const MA_DE = "TOAN8_LAN1"; // Mã đề tự đặt cho bài thi này
 
@@ -587,7 +587,7 @@ async function submitExam() {
     await update(ref(db), updates);
 
     document.getElementById("save-note-box").innerHTML =
-      `<div class="save-note ok">✓ Kết quả đã được đồng bộ lên MTSedu thành công.</div>`;
+      `<div class="save-note ok">✓ Kết quả đã được đồng bộ lên BMEdu thành công.</div>`;
   } catch (e) {
     console.error("Firebase Error:", e);
     document.getElementById("save-note-box").innerHTML =
@@ -595,9 +595,9 @@ async function submitExam() {
   }
 }
 
-// Helper tạo nút quay lại trang chủ MTSedu
+// Helper tạo nút quay lại trang chủ BMEdu
 function insertBackButton(returnUrl) {
-  const url = returnUrl || 'https://mtsedu.vercel.app';
+  const url = returnUrl || 'https://bmstudy-vn.web.app';
   const btn = document.createElement('div');
   btn.innerHTML = `
     <a href="${url}" style="
@@ -625,29 +625,29 @@ function insertBackButton(returnUrl) {
   document.body.appendChild(btn);
 }
 
-// Helper đọc session MTSedu từ localStorage hoặc URL params
-function getMTSeduSession() {
+// Helper đọc session BMEdu từ localStorage hoặc URL params
+function getBMEduSession() {
   // 1. Đọc từ URL params
   const params = new URLSearchParams(window.location.search);
-  const urlUsername = params.get('mtsedu_user');
-  const urlName = params.get('mtsedu_name');
-  const urlId = params.get('mtsedu_id');
-  const returnUrl = params.get('mtsedu_return');
+  const urlUsername = params.get('bmedu_user');
+  const urlName = params.get('bmedu_name');
+  const urlId = params.get('bmedu_id');
+  const returnUrl = params.get('bmedu_return');
 
   if (urlUsername) {
     const session = {
       username: urlUsername,
       displayName: urlName || urlUsername,
       id: urlId || ('user_' + urlUsername),
-      returnUrl: returnUrl || 'https://mtsedu.vercel.app'
+      returnUrl: returnUrl || 'https://bmstudy-vn.web.app'
     };
-    try { localStorage.setItem('mtsedu_session', JSON.stringify(session)); } catch {}
+    try { localStorage.setItem('bmedu_session', JSON.stringify(session)); } catch {}
     return session;
   }
 
   // 2. Đọc từ localStorage
   try {
-    const raw = localStorage.getItem('mtsedu_session');
+    const raw = localStorage.getItem('bmedu_session');
     if (!raw) return null;
     const user = JSON.parse(raw);
     return (user && user.username) ? user : null;
@@ -656,7 +656,7 @@ function getMTSeduSession() {
 
 // Khi tải trang: kiểm tra đăng nhập và tự điền tên nếu đã login
 window.addEventListener("DOMContentLoaded", () => {
-  const session = getMTSeduSession();
+  const session = getBMEduSession();
   if (!session) {
     // Hiện yêu cầu đăng nhập thay vì form nhập tay
     const startCard = document.querySelector("#screen-start .qcard");
@@ -666,10 +666,10 @@ window.addEventListener("DOMContentLoaded", () => {
           <div style="font-size:48px;margin-bottom:16px;">🔒</div>
           <h2 style="font-size:20px;font-weight:700;margin:0 0 8px;">Vui lòng đăng nhập</h2>
           <p style="color:#666;font-size:15px;margin:0 0 24px;line-height:1.6;">
-            Bạn cần đăng nhập vào <strong>MTS Education</strong> để làm bài thi này.
+            Bạn cần đăng nhập vào <strong>BM Education</strong> để làm bài thi này.
           </p>
-          <a href="https://mtsedu.vercel.app/#math" style="display:inline-block;background:#000;color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:600;">
-            Đăng nhập tại MTS Education →
+          <a href="https://bmstudy-vn.web.app/#math" style="display:inline-block;background:#000;color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:600;">
+            Đăng nhập tại BM Education →
           </a>
           <p style="margin-top:16px;font-size:13px;color:#999;">Tài khoản được cung cấp bởi giáo viên</p>
         </div>
@@ -684,7 +684,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 btnStart.addEventListener("click", () => {
-  const session = getMTSeduSession();
+  const session = getBMEduSession();
 
   if (session) {
     // Đã đăng nhập → dùng tên từ session
